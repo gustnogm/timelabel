@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Time label for AI</title>
+<meta name="claude:search" content="A fill in sticker that shows whose time an AI system runs on. A person writes when the AI stopped learning, times how fast it answers, names the future it narrows to, then completes a sentence about which time overrides which. Saves as an image or prints as a sheet of labels, in English, Spanish and Portuguese. Yellow page, white sticker, marker handwriting. Like a nutrition label or expiry label for AI.">
+<meta name="description" content="A label you fill in and stick, about the time an AI runs on.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Whose clock is this AI running on?">
+<meta property="og:description" content="A label you fill in and stick, about the time an AI runs on.">
+<meta property="og:image" content="https://gustnogm.github.io/timelabel/preview.png">
+<meta property="og:url" content="https://gustnogm.github.io/timelabel/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(archivo.woff2) format("woff2")}
+@font-face{font-family:"Caveat Brush";font-display:swap;src:url(caveat_brush.woff2) format("woff2")}
+:root{color-scheme:light dark;--field:light-dark(#e6fb2d,#121212);--ink:light-dark(#111,#f6f6ee);--tag:light-dark(#fff,#e6fb2d);--fold:light-dark(#cfcfc6,#a9bb10);--pen:#1c2bd9;--head:light-dark(#111,#f6f6ee);--headink:light-dark(#fff,#111);--ghost:light-dark(#5560cc,#4a55c4);--band:light-dark(#111,#1f1f1f);--bandink:#f6f6ee;--link:light-dark(#111,#e6fb2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--field);color:var(--ink);font:17px/1.5 Archivo,"Arial Narrow",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3,p,ol{margin:0}h1,h2{font-weight:800;font-stretch:75%;line-height:1.02;text-wrap:balance}
+button{font:600 16px/1.2 Archivo,"Arial Narrow",Arial,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--field)}:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+a{color:inherit;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;justify-content:flex-end;gap:4px;padding-bottom:18px}
+.top button{border-color:transparent;padding:10px 14px}.top button[aria-pressed=true]{border-color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,60px)}.hero .lead{margin-top:16px;max-width:34em;font-size:18px}
+.steps{margin-top:26px;padding:0;list-style:none;display:grid;gap:14px}.steps b{display:block;font-stretch:80%;font-weight:800;font-size:18px}
+.steps button{margin-top:8px}
+.tagwrap{filter:drop-shadow(10px 12px 0 rgba(0,0,0,.16))}
+.tag{position:relative;background:var(--tag);color:#111;border-radius:26px;padding:0 0 26px;transform:rotate(-1.2deg);clip-path:polygon(0 0,100% 0,100% calc(100% - 74px),calc(100% - 74px) 100%,0 100%)}
+.tag::after{content:"";position:absolute;right:0;bottom:0;width:74px;height:74px;background:linear-gradient(135deg,var(--fold) 50%,transparent 50%);border-top-left-radius:14px}
+.tag header{background:var(--head);color:var(--headink);border-radius:26px 26px 0 0;padding:16px 26px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.tag header b{font-stretch:75%;font-weight:800;font-size:22px}.tag header svg{height:18px;width:auto;flex:none}
+.tag p{padding:0 26px;font-stretch:72%;font-weight:700;font-size:clamp(25px,3vw,34px);line-height:1.28}
+.tag p.line{padding-top:10px;padding-bottom:10px;margin-inline:26px;padding-inline:0;border-bottom:2px solid #111}
+.tag p.say{padding-top:20px;padding-right:60px;font-size:clamp(29px,3.7vw,43px);line-height:1.2}
+.f{font-family:"Caveat Brush",cursive;font-weight:400;font-stretch:100%;color:var(--pen);background:linear-gradient(currentColor,currentColor) 0 92%/100% 2px no-repeat;padding:0 .04em 0 .14em;border-radius:4px;outline:0;-webkit-box-decoration-break:clone;box-decoration-break:clone;overflow-wrap:anywhere;display:inline;min-width:2em;cursor:text}
+.f:empty::before{content:attr(data-ph);color:var(--ghost)}.f:focus{background-color:rgba(28,43,217,.13)}
+.note{margin-top:20px;font-size:15px;max-width:46em}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.act .main{background:var(--ink);color:var(--field)}
+#out{margin-top:20px;display:none}#out img{display:block;width:min(260px,100%);border:2px solid var(--ink)}#msg{min-height:1.5em;margin-top:10px;font-size:15px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero>.a{display:contents}.a .words{order:0}.b{order:1}.a .steps{order:2;margin-top:0}}
+</style>
+<main>
+<section class="band"><div class="in">
+ <div class="top" role="group" aria-label="Language"><button id="l-pt" lang="pt">Português</button><button id="l-es" lang="es">Español</button><button id="l-en" lang="en">English</button></div>
+ <div class="hero">
+  <div class="a">
+   <div class="words"><h1 data-t="h1">Whose clock is this AI running on?</h1><p class="lead" data-t="lead">Fill in the label. Stick it where the AI is.</p></div>
+   <ol class="steps">
+    <li><b data-t="s1">Until when did it learn?</b><span data-t="s1b"></span></li>
+    <li><b data-t="s2">How fast does it answer?</b><span data-t="s2b"></span><br><button id="watch" data-t="w0">Start the clock</button></li>
+    <li><b data-t="s3">Which future does it offer?</b><span data-t="s3b"></span></li>
+    <li><b data-t="s4">Whose time rules, whose time waits?</b><span data-t="s4b"></span></li>
+   </ol>
+  </div>
+  <div class="b">
+   <div class="tagwrap"><article class="tag" id="tag" aria-label="Label"></article></div>
+   <p class="note" data-t="ghost"></p>
+   <div class="act"><button class="main" id="save" data-t="save">Save as image</button><button class="pr" id="p-mine" data-t="pmine">Print a sheet of mine</button><button class="pr" id="p-blank" data-t="pblank">Print a blank sheet</button><button id="copy" data-t="copy">Copy as text</button><button id="clear" data-t="clear">Start over</button></div>
+   <p id="msg" role="status"></p><div id="out"><img id="png" alt=""></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.dark{background:var(--band);color:var(--bandink)}.dark h2{font-size:clamp(32px,4.6vw,52px);max-width:17em}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:34px}.three h3{font:400 30px/1.1 "Caveat Brush",cursive;color:#e6fb2d;margin-bottom:8px}
+@media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}}
+.foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px)}.foot h2{font-size:28px;margin-bottom:10px}.foot p+p{margin-top:12px}.foot ul{margin:0;padding:0;list-style:none}.foot ul{margin-top:8px}.foot li a{display:inline-block;padding:9px 0}
+@media(max-width:700px){.foot{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dark"><div class="in"><h2 data-t="h2">A frozen past, a hurried present, a narrow future</h2>
+ <div class="three"><div><h3 data-t="c1"></h3><p data-t="c1b"></p></div><div><h3 data-t="c2"></h3><p data-t="c2b"></p></div><div><h3 data-t="c3"></h3><p data-t="c3b"></p></div></div>
+</div></section>
+<section class="band"><div class="in foot">
+ <div><h2 data-t="f1">Where this comes from</h2><p data-t="f1a"></p><p data-t="f1b"></p>
+  <ul><li><a href="https://vimeo.com/962107076" data-t="k1"></a></li><li><a href="https://videos.theconference.se/gustavo-nogueira-de-menezes-from" data-t="k2"></a></li><li><a href="https://www.biblhertz.it/events/45218/2631954" data-t="k3"></a></li><li><a href="https://aixdesign.co/posts/ancestral-ai" data-t="k4"></a></li></ul></div>
+ <div><h2 data-t="f2">Who made it</h2><p data-t="f2a"></p><p data-t="f2b"></p><p data-t="f2c"></p><ul><li><a href="https://github.com/gustnogm/timelabel" data-t="k5"></a></li></ul></div>
+</div></section>
+</main>
+<div id="sheet" aria-hidden="true"></div>
+<style>
+#sheet{display:none}
+@media print{@page{size:A4;margin:8mm}body{background:#fff}main{display:none}#sheet{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+#sheet div{border:.4mm solid #000;border-radius:4mm;padding:4mm 5mm;height:66mm;color:#000;break-inside:avoid;overflow:hidden;font-size:11.5pt;line-height:1.5;font-stretch:75%;font-weight:600}
+#sheet b{display:block;font-size:13pt;font-weight:800;border-bottom:.5mm solid #000;margin-bottom:1.5mm}#sheet p.say{margin-top:2mm;font-size:13pt;line-height:1.55}
+#sheet i{font:400 14pt/1 "Caveat Brush",cursive;font-style:normal;color:#1c2bd9}#sheet u{display:inline-block;min-width:24mm;border-bottom:.3mm solid #000;text-decoration:none;height:1em}#sheet.blank div{line-height:1.72;padding-top:2.5mm;padding-bottom:1mm;height:67mm;gap:0}#sheet.blank b{line-height:1.35;margin-bottom:0}#sheet.blank u{min-width:32mm}#sheet.blank p.say{margin-top:0;font-size:11.5pt;line-height:1.8}}
+</style>
+<script>
+{
+const T={
+pt:{h1:'De quem é o relógio desta IA?',lead:'Preencha o rótulo. Cole onde a IA está, com licença de quem cuida do lugar.',
+s1:'Até quando ela aprendeu?',s1b:'Pergunte a ela, depois confira na página de quem a fez.',s2:'Em quanto tempo ela responde?',s2b:'Comece a contar quando enviar a pergunta e pare quando a resposta terminar.',w0:'Começar a contar',w1:'Parar em',s3:'Que futuro ela oferece?',s3b:'Peça três vezes que ela descreva o futuro. Escreva a palavra que se repete.',s4:'Que tempo manda, que tempo espera?',s4b:'Essa linha nenhuma máquina preenche. Ela é sua.',
+tag:'Rótulo do tempo',lines:[['Esta IA, ','ai',','],['parou de aprender em ','learn',''],['responde em ','sec',' segundos'],['estreita o futuro para ','future','']],say:['O tempo de ','over',' passa por cima do tempo de ','under',', e isso custa ','cost','.'],
+ph:{ai:'a do meu celular',learn:'algum mês de 2025',sec:'4',future:'mais eficiência',over:'quem vende',under:'quem cuida',cost:'confiança'},
+ghost:'Em azul claro, um exemplo inventado. Escreva por cima. O que você escreve fica neste aparelho: a página não envia nem guarda nada em outro lugar.',
+save:'Salvar imagem',pmine:'Imprimir folha com o meu',pblank:'Imprimir folha em branco',copy:'Copiar texto',clear:'Começar de novo',undo:'Trazer de volta',saved:'Imagem pronta. Se ela não baixar, toque e segure, ou clique com o botão direito, para salvar.',copied:'Texto copiado.',nocopy:'Não foi possível copiar aqui. Selecione o texto do rótulo.',
+h2:'Um passado congelado, um presente apressado, um futuro estreito',c1:'parou de aprender em',c1b:'Um modelo aprende com registros do que já aconteceu e responde como se aquele passado fosse agora.',c2:'responde em',c2b:'A resposta instantânea dita o ritmo. Cuidado, confiança e terra levam mais tempo, e passam a parecer atraso.',c3:'estreita o futuro para',c3b:'Uma previsão feita de dados antigos tende a oferecer um futuro parecido com eles. Os outros futuros somem da conversa.',
+f1:'De onde vem',f1a:'Da pesquisa A Temporalidade da IA (Elisava, 2023 a 2024), apresentada no MozFest House Amsterdam em junho de 2024, e da fala Temporal Obscuration (Bibliotheca Hertziana, Roma, online, abril de 2026).',f1b:'Em companhia de Hartmut Rosa e a aceleração, Leda Maria Martins e o tempo espiral, Luiz Rufino e a encruzilhada.',k1:'A temporalidade da IA em 5 minutos, vídeo em inglês',k2:'Fala na The Conference, Malmö, 16 minutos, em inglês',k3:'Programa da conferência Temporalities of AI, Roma',k4:'Ancestral AI, pesquisa com a AIxDESIGN',
+f2:'Quem faz',f2a:'Gustavo Nogueira de Menezes, Gust. Da floresta amazônica, hoje em Barcelona. Pesquisa o tempo há 13 anos.',f2b:'Primeiro protótipo, dezembro de 2026. A página e a primeira redação foram feitas com apoio de assistentes de IA.',f2c:'Livre para imprimir, preencher e colar.',k5:'Código aberto no GitHub'},
+es:{h1:'¿De quién es el reloj de esta IA?',lead:'Rellena la etiqueta. Pégala donde está la IA, con permiso de quien cuida el lugar.',
+s1:'¿Hasta cuándo aprendió?',s1b:'Pregúntaselo y luego compruébalo en la página de quien la hizo.',s2:'¿En cuánto tiempo responde?',s2b:'Empieza a contar cuando envíes la pregunta y para cuando termine la respuesta.',w0:'Empezar a contar',w1:'Parar en',s3:'¿Qué futuro ofrece?',s3b:'Pídele tres veces que describa el futuro. Escribe la palabra que se repite.',s4:'¿Qué tiempo manda y qué tiempo espera?',s4b:'Esa línea no la rellena ninguna máquina. Es tuya.',
+tag:'Etiqueta del tiempo',lines:[['Esta IA, ','ai',','],['dejó de aprender en ','learn',''],['responde en ','sec',' segundos'],['estrecha el futuro a ','future','']],say:['El tiempo de ','over',' pasa por encima del tiempo de ','under',', y eso cuesta ','cost','.'],
+ph:{ai:'la de mi móvil',learn:'algún mes de 2025',sec:'4',future:'más eficiencia',over:'quien vende',under:'quien cuida',cost:'confianza'},
+ghost:'En azul claro, un ejemplo inventado. Escribe encima. Lo que escribes se queda en este aparato: la página no envía ni guarda nada en otro lugar.',
+save:'Guardar imagen',pmine:'Imprimir hoja con la mía',pblank:'Imprimir hoja en blanco',copy:'Copiar texto',clear:'Empezar de nuevo',undo:'Recuperar',saved:'Imagen lista. Si no se descarga, mantén pulsado, o haz clic derecho, para guardarla.',copied:'Texto copiado.',nocopy:'Aquí no se pudo copiar. Selecciona el texto de la etiqueta.',
+h2:'Un pasado congelado, un presente con prisa, un futuro estrecho',c1:'dejó de aprender en',c1b:'Un modelo aprende de registros de lo que ya pasó y responde como si ese pasado fuera ahora.',c2:'responde en',c2b:'La respuesta instantánea marca el ritmo. El cuidado, la confianza y la tierra tardan más, y empiezan a parecer un retraso.',c3:'estrecha el futuro a',c3b:'Una predicción hecha con datos antiguos tiende a ofrecer un futuro parecido a ellos. Los otros futuros desaparecen de la conversación.',
+f1:'De dónde viene',f1a:'De la investigación La temporalidad de la IA (Elisava, 2023 a 2024), presentada en MozFest House Amsterdam en junio de 2024, y de la charla Temporal Obscuration (Bibliotheca Hertziana, Roma, en línea, abril de 2026).',f1b:'En compañía de Hartmut Rosa y la aceleración, Leda Maria Martins y el tiempo espiral, Luiz Rufino y la encrucijada.',k1:'La temporalidad de la IA en 5 minutos, vídeo en inglés',k2:'Charla en The Conference, Malmö, 16 minutos, en inglés',k3:'Programa del congreso Temporalities of AI, Roma',k4:'Ancestral AI, investigación con AIxDESIGN',
+f2:'Quién lo hace',f2a:'Gustavo Nogueira de Menezes, Gust. De la selva amazónica, hoy en Barcelona. Investiga el tiempo desde hace 13 años.',f2b:'Primer prototipo, diciembre de 2026. La página y la primera redacción se hicieron con apoyo de asistentes de IA.',f2c:'Libre para imprimir, rellenar y pegar.',k5:'Código abierto en GitHub'},
+en:{h1:'Whose clock is this AI running on?',lead:'Fill in the label. Stick it where the AI is, with a yes from whoever looks after the place.',
+s1:'Until when did it learn?',s1b:'Ask it, then check the page of whoever made it.',s2:'How long does it take to answer?',s2b:'Start counting when you send the question and stop when the answer ends.',w0:'Start counting',w1:'Stop at',s3:'Which future does it offer?',s3b:'Ask it three times to describe the future. Write the word that keeps coming back.',s4:'Whose time rules, and whose time waits?',s4b:'No machine fills in this line. It is yours.',
+tag:'Time label',lines:[['This AI, ','ai',','],['stopped learning in ','learn',''],['answers in ','sec',' seconds'],['narrows the future to ','future','']],say:['The time of ','over',' overrides the time of ','under',', and the cost is ','cost','.'],
+ph:{ai:'the one on my phone',learn:'some month in 2025',sec:'4',future:'more efficiency',over:'selling',under:'caring',cost:'trust'},
+ghost:'In light blue, an invented example. Write over it. What you write stays on this device: the page sends and stores nothing anywhere else.',
+save:'Save as image',pmine:'Print a sheet of mine',pblank:'Print a blank sheet',copy:'Copy as text',clear:'Start over',undo:'Bring it back',saved:'Image ready. If it does not download, press and hold, or right click, to save it.',copied:'Text copied.',nocopy:'Copying did not work here. Select the text on the label.',
+h2:'A frozen past, a hurried present, a narrow future',c1:'stopped learning in',c1b:'A model learns from records of what already happened, then answers as if that past were now.',c2:'answers in',c2b:'An instant answer sets the pace. Care, trust and land take longer, and start to look like delay.',c3:'narrows the future to',c3b:'A prediction made from old data tends to offer a future that looks like it. The other futures leave the conversation.',
+f1:'Where this comes from',f1a:'From the research The Temporality of AI (Elisava, 2023 to 2024), shown at MozFest House Amsterdam in June 2024, and the talk Temporal Obscuration (Bibliotheca Hertziana, Rome, online, April 2026).',f1b:'In the company of Hartmut Rosa on acceleration, Leda Maria Martins on spiral time and Luiz Rufino on the crossroads.',k1:'The Temporality of AI in 5 minutes, video',k2:'Talk at The Conference, Malmö, 16 minutes',k3:'Programme of the conference Temporalities of AI, Rome',k4:'Ancestral AI, research with AIxDESIGN',
+f2:'Who makes it',f2a:'Gustavo Nogueira de Menezes, Gust. From the Amazon Rainforest, based in Barcelona now. Researching time for 13 years.',f2b:'First prototype, December 2026. The page and its first wording were made with help from AI assistants.',f2c:'Free to print, fill in and stick.',k5:'Open code on GitHub'}};
+const $=i=>document.getElementById(i),KEY='time-label-1',MAX={ai:60,learn:40,sec:8,future:60,over:60,under:60,cost:80};
+const moon=(i,r,x)=>{const p=i/12,k=Math.cos(2*Math.PI*p),a=Math.abs(k)*r,wax=p<=.5,s1=wax?1:0,s2=wax?(k>0?0:1):(k>0?1:0);return `M${x},0A${r},${r} 0 0 ${s1} ${x},${2*r}A${a.toFixed(2)},${r} 0 0 ${s2} ${x},0Z`};
+const moons=(r,gap)=>[...Array(13)].map((_,i)=>({d:moon(i,r,r+i*gap),x:r+i*gap}));
+const moonSvg=()=>{const m=moons(8,22);return `<svg viewBox="-1 -1 282 18" aria-hidden="true">${m.map(o=>`<circle cx="${o.x}" cy="8" r="7.6" fill="none" stroke="currentColor" stroke-width=".8"/><path d="${o.d}" fill="currentColor"/>`).join('')}</svg>`};
+let st={lang:null,v:{}},kept=null,t0=0,tick=0;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v)st=s}catch{}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const field=k=>{const e=document.createElement('span');e.className='f';e.id='f-'+k;e.contentEditable='true';e.setAttribute('role','textbox');e.setAttribute('aria-label',T[st.lang].ph[k]);e.dataset.ph=T[st.lang].ph[k];e.spellcheck=false;e.textContent=st.v[k]||'';
+ e.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();const a=[...document.querySelectorAll('.f')];(a[a.indexOf(e)+1]||$('save')).focus()}});
+ e.addEventListener('paste',ev=>{ev.preventDefault();const s=(ev.clipboardData.getData('text/plain')||'').replace(/\s+/g,' ');document.execCommand('insertText',false,s)});
+ e.addEventListener('input',()=>{let s=e.textContent.replace(/\s+/g,' ');if(s.length>MAX[k]){s=s.slice(0,MAX[k]);e.textContent=s;const r=getSelection();r.selectAllChildren(e);r.collapseToEnd()}if(!s.trim()&&e.childNodes.length)e.textContent='';st.v[k]=s.trim();if(kept){kept=null;$('clear').textContent=T[st.lang].clear}store()});return e};
+const para=(cls,parts)=>{const p=document.createElement('p');p.className=cls;parts.forEach((x,i)=>p.append(i%2?field(x):x));return p};
+const draw=()=>{const L=T[st.lang];document.documentElement.lang=st.lang;document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=L[e.dataset.t]});
+ for(const l of ['pt','es','en'])$('l-'+l).setAttribute('aria-pressed',l===st.lang);
+ const h=document.createElement('header'),b=document.createElement('b');b.textContent=L.tag;h.append(b);h.insertAdjacentHTML('beforeend',moonSvg());
+ $('tag').setAttribute('aria-label',L.tag);$('tag').replaceChildren(h,...L.lines.map(x=>para('line',x)),para('say',L.say));$('out').style.display='none';$('msg').textContent='';if(t0)$('watch').click()};
+const setLang=l=>{st.lang=l;store();draw();if(location.hash.slice(1)!==l)history.replaceState(null,'','#'+l)};
+const fromHash=()=>{const h=location.hash.slice(1);return T[h]?h:null};
+for(const l of ['pt','es','en'])$('l-'+l).onclick=()=>setLang(l);
+addEventListener('hashchange',()=>{const h=fromHash();if(h&&h!==st.lang)setLang(h)});
+$('watch').onclick=()=>{const b=$('watch'),L=T[st.lang];if(!t0){t0=performance.now();tick=setInterval(()=>{b.textContent=L.w1+' '+((performance.now()-t0)/1000).toFixed(1)},100)}else{clearInterval(tick);const s=Math.max(.1,(performance.now()-t0)/1000);t0=0;st.v.sec=(s<10?s.toFixed(1):String(Math.round(s))).replace('.',st.lang==='en'?'.':',');$('f-sec').textContent=st.v.sec;b.textContent=L.w0;store()}};
+$('clear').onclick=()=>{if(kept){st.v=kept;kept=null}else{kept=st.v;st.v={}}store();draw();$('clear').textContent=kept?T[st.lang].undo:T[st.lang].clear};
+const asText=()=>{const L=T[st.lang],g=a=>a.map((x,i)=>i%2?(st.v[x]||'______'):x).join('');return [L.tag,...L.lines.map(g),g(L.say)].join('\n')};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(asText());$('msg').textContent=T[st.lang].copied}catch{$('msg').textContent=T[st.lang].nocopy}};
+const layout=(c,parts,size,max)=>{const P=`800 ${size}px Archivo`,H=`400 ${size*1.12}px "Caveat Brush"`;const toks=[];parts.forEach((x,i)=>{if(i%2){const v=st.v[x];if(v)v.split(' ').forEach((w,j,a)=>toks.push({t:w+(j<a.length-1?' ':''),h:1}));else toks.push({blank:size*3.6})}else(x.match(/\S+\s*|\s+/g)||[]).forEach(w=>toks.push({t:w}))});
+ const lines=[[]];let w=0;for(const k of toks){c.font=k.h?H:P;c.fontStretch=k.h?'normal':'extra-condensed';k.f=c.font;k.s=c.fontStretch;k.w=k.blank||c.measureText(k.t).width;const bare=k.blank||c.measureText(k.t.trimEnd()).width;if(w+bare>max&&w>0&&!/^[,.]/.test(k.t||'')){lines.push([]);w=0}lines[lines.length-1].push(k);w+=k.w}return lines};
+const paint=async()=>{try{await Promise.all([document.fonts.load('800 60px Archivo'),document.fonts.load('60px "Caveat Brush"')])}catch{}
+ const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d'),L=T[st.lang],m=64,pad=58,iw=W-2*m-2*pad;
+ c.fillStyle='#e6fb2d';c.fillRect(0,0,W,H);c.fillStyle='rgba(0,0,0,.16)';c.beginPath();c.roundRect(m+16,m+20,W-2*m,H-2*m,48);c.fill();c.fillStyle='#fff';c.beginPath();c.roundRect(m,m,W-2*m,H-2*m,48);c.fill();
+ c.fillStyle='#111';c.beginPath();c.roundRect(m,m,W-2*m,118,[48,48,0,0]);c.fill();c.fillStyle='#fff';c.font='800 52px Archivo';c.fontStretch='extra-condensed';c.textBaseline='alphabetic';c.fillText(L.tag,m+pad,m+77);
+ c.save();c.translate(W-m-pad-13*30+4,m+48);moons(11,30).forEach(o=>{c.beginPath();c.arc(o.x,11,10.5,0,7);c.strokeStyle='#fff';c.lineWidth=1.2;c.stroke();c.fill(new Path2D(o.d))});c.restore();
+ let s=62,A,B,lh=1.3,top=m+118+34,room=H-m-top-56;for(;s>26;s-=2){A=L.lines.map(x=>layout(c,x,s,iw));B=layout(c,L.say,s*1.22,iw);const h=A.reduce((n,x)=>n+x.length*s*lh+34,0)+30+B.length*s*1.22*1.22;if(h<=room)break}
+ let y=top;const put=(lines,size,step)=>lines.forEach(ln=>{let x=m+pad;y+=step;ln.forEach(k=>{if(k.blank){c.fillStyle='#111';c.fillRect(x,y+4,k.blank,4)}else{c.font=k.f;c.fontStretch=k.s;c.fillStyle=k.h?'#1c2bd9':'#111';c.fillText(k.t,x,y);if(k.h)c.fillRect(x,y+size*.14,k.w,3)}x+=k.w})});
+ A.forEach(x=>{put(x,s,s*lh);y+=24;c.fillStyle='#111';c.fillRect(m+pad,y,iw,3);y+=10});y+=26;put(B,s*1.22,s*1.22*1.22);return cv};
+$('save').onclick=async()=>{const cv=await paint(),name='time-label.png';$('png').src=cv.toDataURL('image/png');$('png').alt=asText();$('out').style.display='block';$('msg').textContent=T[st.lang].saved;
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(window.claude?.use){try{const d=await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(r,4000,null))]);if(d)await d.save({filename:name,data:blob})}catch{}}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}};
+const sheet=mine=>{const L=T[st.lang],S=$('sheet');S.className=mine?'':'blank';S.replaceChildren(...[...Array(8)].map(()=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=L.tag;d.append(b);[...L.lines.map(x=>['',x]),['say',L.say]].forEach(([c,parts])=>{const p=document.createElement('p');p.className=c;parts.forEach((x,i)=>{if(i%2){const v=mine&&st.v[x],e=document.createElement(v?'i':'u');if(v)e.textContent=v;p.append(e)}else p.append(x)});d.append(p)});return d}));print()};
+$('p-mine').onclick=()=>sheet(true);$('p-blank').onclick=()=>sheet(false);
+let framed=true;try{framed=self!==top}catch{}if(framed)document.querySelectorAll('.pr').forEach(e=>e.remove());
+const n=(navigator.language||'en').slice(0,2);st.lang=fromHash()||st.lang||(T[n]?n:'en');draw();
+window.claude?.hot?.snapshot?.(()=>st);window.claude?.hot?.ready?.(d=>{if(d&&d.v&&!Object.values(st.v).some(Boolean)){st=d;draw()}});
+}
+</script>
+</body>
+</html>
