@@ -40,10 +40,11 @@ The research The Temporality of AI (Elisava, 2023 to 2024) and the talk Temporal
 
 * [The Temporality of AI in 5 minutes](https://vimeo.com/962107076)
 * [Talk at The Conference, Malmö](https://videos.theconference.se/gustavo-nogueira-de-menezes-from)
+* [The Temporalist 2027](https://torus.eco/thetemporalist-2027), 13 moons and 28 practices, an alternative to the year ahead
 
 ## Who makes it
 
-Gustavo Nogueira de Menezes (Gust), from the Amazon Rainforest, based in Barcelona now.
+Gustavo Nogueira de Menezes (Gust), from the Amazon Rainforest, based in Barcelona now. More work at [torus.eco](https://torus.eco).
 
 The code and the first wording were made with help from AI assistants.
 
